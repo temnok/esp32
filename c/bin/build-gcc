@@ -10,26 +10,25 @@ docker run -ti --rm \
   -u $(id -u):$(id -g) \
   -v $(pwd)/..:/work \
   -w /work/$(basename "$PWD") \
-  silkeh/clang:dev-unstable \
+  riscv-gnu-toolchain \
   bash -c "
 
-clang -fuse-ld=lld \
-  --target=riscv32-unknown-elf -march=rv32imac_zicsr -mabi=ilp32 -nostdlib \
-  -fno-builtin-memset -fno-builtin-memcpy -fno-common \
+riscv64-unknown-elf-gcc -march=rv32imac_zicsr -mabi=ilp32 -nostdlib \
+  -fno-builtin-memset -fno-builtin-memcpy -fno-tree-loop-distribute-patterns -fno-common \
   -fno-ident \
   -Oz -g \
   -T ../bin/linker.ld \
   -ffunction-sections -fdata-sections \
-  -Wl,--gc-sections \
+  -Wl,--gc-sections,--no-warn-rwx-segments \
   -flto -fomit-frame-pointer \
   -o tmp/output.elf *.c &&
 
-llvm-objdump \
+riscv64-unknown-elf-objdump \
   --disassemble --line-numbers --source \
   --full-contents --section=.text --section=.rodata --section=.data \
   tmp/output.elf > tmp/output.elf.S &&
 
-llvm-objcopy \
+riscv64-unknown-elf-objcopy \
   --output-target=binary \
   --only-section=.text* --only-section=.rodata* --only-section=.rodata* --only-section=.data* \
   tmp/output.elf tmp/output.bin

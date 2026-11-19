@@ -2,5 +2,5 @@
 set -e
 #cd $(dirname "$0")
 
-../bin/build-llvm
+../bin/build-gcc
 go run ../../exec/main.go tmp/output.bin
