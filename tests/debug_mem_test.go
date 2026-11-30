@@ -3,7 +3,7 @@ package tests
 import (
 	"github.com/stretchr/testify/assert"
 	"github.com/temnok/esp32/check"
-	"github.com/temnok/esp32/debug"
+	"github.com/temnok/esp32/conn/debug"
 	"testing"
 )
 

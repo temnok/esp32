@@ -1,7 +1,7 @@
 package tap
 
 import (
-	"github.com/temnok/esp32/jtag"
+	"github.com/temnok/esp32/conn/jtag"
 )
 
 type Conn struct {

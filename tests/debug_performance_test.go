@@ -2,7 +2,7 @@ package tests
 
 import (
 	"github.com/temnok/esp32/check"
-	"github.com/temnok/esp32/debug"
+	"github.com/temnok/esp32/conn/debug"
 	"github.com/temnok/esp32/dot"
 	"github.com/temnok/esp32/isa"
 	"github.com/temnok/esp32/isa/asm"

@@ -3,15 +3,15 @@ package tests
 import (
 	"github.com/stretchr/testify/assert"
 	"github.com/temnok/esp32/check"
-	"github.com/temnok/esp32/dmi"
+	"github.com/temnok/esp32/conn/dtm"
 	"testing"
 )
 
 func TestDmiDmstatus(t *testing.T) {
 	defer check.RecoverAndPrintStack(t.Fatal)
 
-	dmi.Session(func(conn *dmi.Conn) {
-		assert.Equal(t, 2, conn.Read(dmi.Dmstatus)&0xF)
+	dtm.Session(func(conn *dtm.Conn) {
+		assert.Equal(t, 2, conn.Read(dtm.Dmstatus)&0xF)
 
 		// version         0010 (0.13): There is a Debug Module and it conforms to version 0.13 of this specification
 		// confstrptrvalid    0 (invalid): confstrptr0--confstrptr3 hold information which is not relevant to the configuration structure
@@ -36,37 +36,37 @@ func TestDmiDmstatus(t *testing.T) {
 func TestDmcontrolHasel(t *testing.T) {
 	defer check.RecoverAndPrintStack(t.Fatal)
 
-	dmi.Session(func(conn *dmi.Conn) {
-		conn.Write(dmi.Dmcontrol, 1<<dmi.DmcontrolHasel|1<<dmi.DmcontrolDmactive)
-		assert.Equal(t, 1, conn.Read(dmi.Dmcontrol)>>dmi.DmcontrolHasel&1)
+	dtm.Session(func(conn *dtm.Conn) {
+		conn.Write(dtm.Dmcontrol, 1<<dtm.DmcontrolHasel|1<<dtm.DmcontrolDmactive)
+		assert.Equal(t, 1, conn.Read(dtm.Dmcontrol)>>dtm.DmcontrolHasel&1)
 
-		conn.Write(dmi.Dmcontrol, 0<<dmi.DmcontrolHasel|1<<dmi.DmcontrolDmactive)
-		assert.Equal(t, 0, conn.Read(dmi.Dmcontrol)>>dmi.DmcontrolHasel&1)
+		conn.Write(dtm.Dmcontrol, 0<<dtm.DmcontrolHasel|1<<dtm.DmcontrolDmactive)
+		assert.Equal(t, 0, conn.Read(dtm.Dmcontrol)>>dtm.DmcontrolHasel&1)
 	})
 }
 
 func TestDmcontrolNdmreset(t *testing.T) {
 	defer check.RecoverAndPrintStack(t.Fatal)
 
-	dmi.Session(func(conn *dmi.Conn) {
-		conn.Write(dmi.Dmcontrol, 1<<dmi.DmcontrolNdmreset|1<<dmi.DmcontrolDmactive)
-		assert.Equal(t, 1, conn.Read(dmi.Dmcontrol)>>dmi.DmcontrolNdmreset&1)
+	dtm.Session(func(conn *dtm.Conn) {
+		conn.Write(dtm.Dmcontrol, 1<<dtm.DmcontrolNdmreset|1<<dtm.DmcontrolDmactive)
+		assert.Equal(t, 1, conn.Read(dtm.Dmcontrol)>>dtm.DmcontrolNdmreset&1)
 
-		conn.Write(dmi.Dmcontrol, 0<<dmi.DmcontrolNdmreset|1<<dmi.DmcontrolDmactive)
-		assert.Equal(t, 0, conn.Read(dmi.Dmcontrol)>>dmi.DmcontrolNdmreset&1)
+		conn.Write(dtm.Dmcontrol, 0<<dtm.DmcontrolNdmreset|1<<dtm.DmcontrolDmactive)
+		assert.Equal(t, 0, conn.Read(dtm.Dmcontrol)>>dtm.DmcontrolNdmreset&1)
 	})
 }
 
 func TestSbaccess(t *testing.T) {
 	defer check.RecoverAndPrintStack(t.Fatal)
 
-	dmi.Session(func(conn *dmi.Conn) {
-		want := 1<<dmi.SbcsSbversion |
-			2<<dmi.SbcsSbaccess |
-			32<<dmi.SbcsSbasize |
-			1<<dmi.SbcsSbaccess32
+	dtm.Session(func(conn *dtm.Conn) {
+		want := 1<<dtm.SbcsSbversion |
+			2<<dtm.SbcsSbaccess |
+			32<<dtm.SbcsSbasize |
+			1<<dtm.SbcsSbaccess32
 
-		got := conn.Read(dmi.Sbcs) &^ (1<<dmi.SbcsSbbusyerror | 1<<dmi.SbcsSbbusy | 7<<dmi.SbcsSberror)
+		got := conn.Read(dtm.Sbcs) &^ (1<<dtm.SbcsSbbusyerror | 1<<dtm.SbcsSbbusy | 7<<dtm.SbcsSberror)
 
 		assert.Equal(t, want, got)
 	})

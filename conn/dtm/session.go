@@ -1,7 +1,7 @@
-package dmi
+package dtm
 
 import (
-	"github.com/temnok/esp32/tap"
+	"github.com/temnok/esp32/conn/tap"
 )
 
 func Session(block func(*Conn)) {

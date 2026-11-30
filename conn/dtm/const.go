@@ -1,4 +1,4 @@
-package dmi
+package dtm
 
 const (
 	Data0       = 0x04

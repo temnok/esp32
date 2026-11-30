@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/temnok/esp32/check"
-	"github.com/temnok/esp32/debug"
+	"github.com/temnok/esp32/conn/debug"
 	"github.com/temnok/esp32/isa"
 	"github.com/temnok/esp32/isa/csr"
 	"log"
